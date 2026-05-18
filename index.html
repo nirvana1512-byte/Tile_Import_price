@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#134e4a" />
+    <title>타일 수입 원가 계산기</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">TILE IMPORT</p>
+          <h1>타일 수입 원가 계산기</h1>
+        </div>
+        <button class="icon-button" id="resetButton" type="button" aria-label="입력 초기화" title="초기화">
+          <span aria-hidden="true">↺</span>
+        </button>
+      </header>
+
+      <section class="hero-panel" aria-label="견적 요약">
+        <div class="tile-sample" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <div class="hero-copy">
+          <span class="status-pill">계산식 적용</span>
+          <p>상품명과 항구를 선택하면 기본값을 넣고, 필요한 비용은 직접 조정합니다.</p>
+        </div>
+      </section>
+
+      <form id="costForm" class="form-grid">
+        <section class="input-section">
+          <label>
+            <span>업체명</span>
+            <input id="companyName" type="text" placeholder="업체명을 입력하세요" autocomplete="off" />
+          </label>
+        </section>
+
+        <section class="input-section">
+          <div class="section-heading">
+            <h2>제품 정보</h2>
+          </div>
+
+          <label>
+            <span>상품명</span>
+            <div class="select-input-wrap" data-menu-wrap>
+              <input
+                id="itemName"
+                type="text"
+                placeholder="상품명을 선택하거나 입력하세요"
+                autocomplete="off"
+              />
+              <button class="field-arrow" id="itemNameMenuButton" type="button" aria-label="상품명 항목 보기">
+                <span aria-hidden="true">⌄</span>
+              </button>
+              <div class="option-menu" id="itemNameMenu" hidden>
+                <button type="button" data-value="포슬레인 600x600mm">포슬레인 600x600mm</button>
+                <button type="button" data-value="포슬레인 600x1200mm">포슬레인 600x1200mm</button>
+                <button type="button" data-value="도기질 벽타일 300x600mm">도기질 벽타일 300x600mm</button>
+              </div>
+            </div>
+          </label>
+
+          <div class="two-col">
+            <label>
+              <span>CNF 단가</span>
+              <input id="cnfPrice" inputmode="decimal" type="text" value="0" data-number-format />
+            </label>
+            <label>
+              <span>Box 수량</span>
+              <input id="boxQuantity" inputmode="decimal" type="text" value="0" data-number-format />
+            </label>
+          </div>
+
+          <div class="two-col">
+            <label>
+              <span>환율</span>
+              <input id="exchangeRate" inputmode="decimal" type="text" value="220.12" data-number-format />
+            </label>
+            <label>
+              <span>기본 부대비</span>
+              <input id="baseFee" inputmode="numeric" type="text" value="780,000" data-number-format />
+            </label>
+          </div>
+        </section>
+
+        <section class="input-section">
+          <div class="section-heading">
+            <h2>수입 비용</h2>
+          </div>
+
+          <div class="two-col">
+            <label>
+              <span>적출료</span>
+              <div class="select-input-wrap" data-menu-wrap>
+                <input id="unloadingFee" inputmode="numeric" type="text" value="0" readonly data-number-format />
+                <button class="field-arrow" id="portMenuButton" type="button" aria-label="적출료 항목 보기">
+                  <span aria-hidden="true">⌄</span>
+                </button>
+                <div class="option-menu" id="portMenu" hidden>
+                  <button type="button" data-label="선택안함" data-value="0">선택안함</button>
+                  <button type="button" data-label="인천항" data-value="330000">인천항(330,000)</button>
+                  <button type="button" data-label="부산항" data-value="246000">부산항(246,000)</button>
+                </div>
+              </div>
+            </label>
+            <label>
+              <span>운반비</span>
+              <input id="transportFee" inputmode="numeric" type="text" value="0" data-number-format />
+            </label>
+          </div>
+        </section>
+      </form>
+
+      <section class="input-section result-section" aria-live="polite">
+        <div class="section-heading">
+          <h2>가격 계산</h2>
+        </div>
+        <div class="two-col">
+          <label>
+            <span>제시가격</span>
+            <input id="offerPrice" inputmode="numeric" type="text" value="0" data-number-format />
+          </label>
+          <label>
+            <span>박스원가(VAT포함)</span>
+            <input id="boxVatCost" type="text" value="0" readonly />
+          </label>
+        </div>
+        <div class="two-col">
+          <label>
+            <span>박스당 마진</span>
+            <input id="boxMargin" type="text" value="0" readonly />
+          </label>
+          <label>
+            <span>박스당 마진율</span>
+            <input id="boxMarginRate" type="text" value="0%" readonly />
+          </label>
+        </div>
+        <label>
+          <span>1con 당 실제 마진</span>
+          <input id="containerMargin" type="text" value="0" readonly />
+        </label>
+      </section>
+
+      <section class="actions" aria-label="작업">
+        <button id="saveButton" type="button">저장</button>
+        <button id="shareButton" type="button" class="secondary">공유</button>
+      </section>
+
+      <section class="saved">
+        <div class="section-title">
+          <h2>저장된 품목</h2>
+          <button id="clearSavedButton" type="button">전체 삭제</button>
+        </div>
+        <ul id="savedList" class="saved-list"></ul>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "\ud0c0\uc77c \uc218\uc785 \uc6d0\uac00 \uacc4\uc0b0\uae30",
+  "short_name": "\ud0c0\uc77c\uc6d0\uac00",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f1ea",
+  "theme_color": "#134e4a",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
